@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supervised ML - 10 Business Assignments</title>
+<style>
+:root{
+  --bg:#f7f9fc; --card:#ffffff; --text:#172033; --muted:#5b6577;
+  --blue:#2156d8; --green:#087f5b; --orange:#c96a00; --red:#c92a2a;
+  --border:#dce3ef; --soft:#eef3ff; --code:#111827;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}
+.container{max-width:1180px;margin:auto;padding:28px 22px 60px}
+.hero{background:#fff;border:1px solid var(--border);border-radius:22px;padding:30px;margin-bottom:24px}
+.hero h1{font-size:clamp(30px,4vw,48px);margin:0 0 10px}
+.hero p{font-size:19px;color:var(--muted);margin:5px 0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.flow span{background:var(--soft);border:1px solid #cfdcff;padding:9px 13px;border-radius:999px;font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.filter-btn,.action-btn{border:0;border-radius:10px;padding:11px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.filter-btn{background:#e9edf5;color:#172033}
+.filter-btn.active{background:var(--blue);color:#fff}
+.assignment{background:var(--card);border:1px solid var(--border);border-radius:20px;margin:0 0 24px;overflow:hidden}
+.assignment-head{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.assignment-head h2{font-size:26px;margin:0 0 6px}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#eaf2ff;color:#174ea6;font-weight:800;font-size:14px;white-space:nowrap}
+.content{padding:22px 24px}
+.section{margin-bottom:22px}
+.section h3{font-size:20px;margin:0 0 8px;color:#253858}
+.issue{background:#fff4e6;border-left:5px solid var(--orange);padding:15px 17px;border-radius:10px}
+.task{background:#edf8f3;border-left:5px solid var(--green);padding:15px 17px;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#edf2f8}
+.table-wrap{overflow:auto}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.hint-btn{background:#fff0d9;color:#8a4b00}
+.code-btn{background:#e9f8f1;color:#05603f}
+.answer{display:none;margin-top:16px;border-radius:12px}
+.hint-box{background:#fff8e7;border:1px solid #f3d99a;padding:16px;font-size:17px}
+.code-box{background:var(--code);color:#e5e7eb;padding:18px;overflow:auto;max-height:720px;border:1px solid #000;border-radius:12px}
+pre{margin:0;white-space:pre;tab-size:4;font-size:14px;line-height:1.55}
+.copy-btn{float:right;background:#334155;color:#fff;border:0;padding:7px 11px;border-radius:7px;cursor:pointer;margin-bottom:8px}
+.note{font-size:15px;color:var(--muted)}
+.hidden-assignment{display:none}
+.footer-note{background:#eef7ff;border:1px solid #cfe4ff;border-radius:16px;padding:20px;font-size:17px}
+@media(max-width:700px){
+  .container{padding:14px}
+  .hero,.content,.assignment-head{padding:18px}
+  .assignment-head{flex-direction:column}
+  .assignment-head h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <section class="hero">
+    <h1>Supervised Machine Learning — 10 Business Assignments</h1>
+    <p>Focus: <b>Multiple Linear Regression, Polynomial Regression & Regularization</b></p>
+    <p>Each assignment follows a complete industry-style ML workflow.</p>
+    <div class="flow">
+      <span>Business Issue</span><span>Dataset</span><span>Understand</span><span>Clean</span>
+      <span>Split</span><span>Build</span><span>Evaluate</span><span>Test</span><span>Predict New Data</span>
+    </div>
+  </section>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All 10</button>
+    <button class="filter-btn" data-filter="multiple">Multiple Regression</button>
+    <button class="filter-btn" data-filter="polynomial">Polynomial</button>
+    <button class="filter-btn" data-filter="regularization">Regularization</button>
+  </div>
+
+  <div id="assignments"></div>
+
+  <div class="footer-note">
+    <b>Student instruction:</b> First solve the business problem yourself. Use <b>Hint</b> only when stuck. Open <b>Full Coding</b> after your own attempt and compare the complete ML flow.
+  </div>
+</div>
+
+<script>
+const items = [
+{
+id:1,type:"multiple",label:"Multiple Linear Regression",
+title:"House Price Prediction",
+issue:"A real-estate company wants to estimate house prices before listing a property. Price depends on area, bedrooms, property age and distance from the city center.",
+cols:["area_sqft","bedrooms","age_years","distance_km","price_lakh"],
+rows:[[1200,2,5,8,58],[1500,3,3,6,74],[1800,3,8,10,82],[2200,4,2,4,112],[1000,2,12,14,43],[2500,4,5,5,125]],
+target:"price_lakh",
+features:["area_sqft","bedrooms","age_years","distance_km"],
+newdata:{"area_sqft":2000,"bedrooms":3,"age_years":4,"distance_km":7},
+task:"Build a Multiple Linear Regression model to predict property price. Check missing values, duplicates, feature relationships, model error and predict the price of a new house.",
+hint:"Target = price_lakh. Start with df.info(), df.describe(), isnull(), duplicated(). Use all four input columns in X. Evaluate with MAE, RMSE and R²."
+},
+{
+id:2,type:"multiple",label:"Multiple Linear Regression",
+title:"Retail Store Monthly Sales",
+issue:"A retail chain wants to forecast monthly sales using advertising spend, number of visitors, discount percentage and festival days.",
+cols:["ad_spend_k","visitors","discount_pct","festival_days","sales_lakh"],
+rows:[[40,8200,5,1,31],[55,10500,8,2,43],[30,7100,3,0,25],[70,13200,10,3,57],[62,11900,7,1,49],[80,14800,12,4,66]],
+target:"sales_lakh",
+features:["ad_spend_k","visitors","discount_pct","festival_days"],
+newdata:{"ad_spend_k":65,"visitors":12500,"discount_pct":9,"festival_days":2},
+task:"Predict monthly store sales and identify whether the business can use the model for planning stock and marketing spend.",
+hint:"Use MultipleLinearRegression because several independent variables jointly affect a continuous sales target."
+},
+{
+id:3,type:"multiple",label:"Multiple Linear Regression",
+title:"Employee Salary Estimation",
+issue:"HR wants a fair salary estimation tool using years of experience, skill score, projects completed and performance rating.",
+cols:["experience_years","skill_score","projects","rating","salary_k"],
+rows:[[1,62,3,3.1,28],[3,70,7,3.5,39],[5,78,11,4.0,52],[7,84,16,4.3,66],[9,90,21,4.7,82],[4,74,9,3.8,46]],
+target:"salary_k",
+features:["experience_years","skill_score","projects","rating"],
+newdata:{"experience_years":6,"skill_score":82,"projects":14,"rating":4.2},
+task:"Create a salary prediction model, evaluate it, then estimate salary for a new employee profile.",
+hint:"Because salary is continuous and has multiple predictors, begin with LinearRegression. Inspect correlation and outliers before fitting."
+},
+{
+id:4,type:"polynomial",label:"Polynomial Regression",
+title:"Machine Maintenance Cost",
+issue:"A manufacturing plant notices that maintenance cost increases slowly at first but rises sharply as machine age and usage increase. A straight line may underfit this curved relationship.",
+cols:["machine_age","monthly_hours","breakdowns","maintenance_cost_k"],
+rows:[[1,120,1,8],[2,150,1,10],[3,180,2,14],[5,220,3,25],[7,260,5,45],[9,300,8,76],[11,330,11,112]],
+target:"maintenance_cost_k",
+features:["machine_age","monthly_hours","breakdowns"],
+newdata:{"machine_age":8,"monthly_hours":280,"breakdowns":6},
+task:"Build a degree-2 Polynomial Regression model. Compare its R²/RMSE with a simple linear model and predict maintenance cost for a new machine.",
+hint:"Use PolynomialFeatures(degree=2, include_bias=False), transform X_train/X_test, then fit LinearRegression."
+},
+{
+id:5,type:"polynomial",label:"Polynomial Regression",
+title:"Digital Advertising Response Curve",
+issue:"Marketing has found that sales do not increase linearly forever with ad budget. At higher spend, returns start changing non-linearly.",
+cols:["ad_budget_k","website_visits","sales_lakh"],
+rows:[[10,2500,12],[20,4200,20],[30,6100,31],[40,7900,45],[50,9400,56],[60,10600,64],[80,12000,70]],
+target:"sales_lakh",
+features:["ad_budget_k","website_visits"],
+newdata:{"ad_budget_k":55,"website_visits":10000},
+task:"Use Polynomial Regression to model non-linear marketing response. Evaluate the model and estimate expected sales for a new campaign.",
+hint:"Try degree 2 first. Avoid very high degree on small data because it can overfit."
+},
+{
+id:6,type:"polynomial",label:"Polynomial Regression",
+title:"Delivery Time Prediction",
+issue:"A logistics company sees delivery time rise non-linearly when distance, traffic index and parcel load increase together.",
+cols:["distance_km","traffic_index","parcel_load","delivery_minutes"],
+rows:[[5,2,20,18],[10,3,25,27],[15,4,32,39],[20,5,40,55],[25,6,50,76],[30,8,65,110],[35,9,75,142]],
+target:"delivery_minutes",
+features:["distance_km","traffic_index","parcel_load"],
+newdata:{"distance_km":22,"traffic_index":6,"parcel_load":45},
+task:"Develop a Polynomial Regression model and use it to estimate delivery duration for a new order.",
+hint:"PolynomialFeatures can create interaction terms such as distance × traffic, which may capture business effects missed by a straight-line model."
+},
+{
+id:7,type:"regularization",label:"Ridge Regularization",
+title:"Car Resale Price — Ridge",
+issue:"A used-car platform has many related numerical features. Mileage and age are strongly related and model coefficients become unstable. The team wants a more stable model.",
+cols:["age_years","km_driven_k","engine_cc","power_bhp","owners","price_lakh"],
+rows:[[2,20,1197,82,1,7.2],[4,45,1498,98,1,6.1],[6,70,1197,82,2,4.7],[3,28,1598,105,1,8.5],[8,95,1248,75,2,3.8],[5,60,1498,100,1,5.7],[9,110,1197,80,3,3.1]],
+target:"price_lakh",
+features:["age_years","km_driven_k","engine_cc","power_bhp","owners"],
+newdata:{"age_years":4,"km_driven_k":50,"engine_cc":1498,"power_bhp":98,"owners":1},
+task:"Standardize features and train Ridge Regression. Compare it with ordinary Linear Regression and predict the resale price of a new car.",
+hint:"Use Pipeline(StandardScaler(), Ridge(alpha=1.0)). Scaling is important because Ridge penalizes coefficient size."
+},
+{
+id:8,type:"regularization",label:"Lasso Regularization",
+title:"Insurance Cost — Lasso Feature Selection",
+issue:"An insurance company collects many numerical features, but not all may be useful. It wants a simpler model that can reduce less-important coefficients toward zero.",
+cols:["age","bmi","children","smoker_score","exercise_hours","claims_history","annual_cost_k"],
+rows:[[24,22.1,0,0,5,0,18],[31,27.4,1,0,3,1,28],[45,31.2,2,1,1,3,74],[52,29.8,3,1,1,4,82],[38,26.0,1,0,4,1,34],[60,33.5,2,1,0,5,96],[29,24.7,0,0,6,0,21]],
+target:"annual_cost_k",
+features:["age","bmi","children","smoker_score","exercise_hours","claims_history"],
+newdata:{"age":42,"bmi":30.1,"children":2,"smoker_score":1,"exercise_hours":2,"claims_history":2},
+task:"Build a Lasso model after scaling, inspect the learned coefficients, evaluate it and predict annual insurance cost.",
+hint:"Use Pipeline with StandardScaler and Lasso(alpha=0.1). Print coefficients to see which variables are reduced strongly."
+},
+{
+id:9,type:"regularization",label:"Ridge vs Lasso",
+title:"E-commerce Revenue Prediction",
+issue:"An online company tracks many correlated marketing KPIs and wants to reduce overfitting while predicting weekly revenue.",
+cols:["search_ads_k","social_ads_k","email_k","visitors_k","cart_rate","repeat_rate","revenue_lakh"],
+rows:[[20,15,4,40,7.1,18,32],[28,18,5,52,7.5,20,41],[35,25,6,65,8.0,22,53],[45,32,8,82,8.6,25,69],[55,40,10,98,9.2,29,85],[62,46,11,110,9.5,31,96],[70,53,13,126,10.1,34,112]],
+target:"revenue_lakh",
+features:["search_ads_k","social_ads_k","email_k","visitors_k","cart_rate","repeat_rate"],
+newdata:{"search_ads_k":50,"social_ads_k":36,"email_k":9,"visitors_k":90,"cart_rate":8.9,"repeat_rate":27},
+task:"Train Linear, Ridge and Lasso models, compare MAE/RMSE/R², select the better regularized model and predict revenue for a new week.",
+hint:"Put scaling + model inside Pipeline. Compare test metrics rather than judging only training R²."
+},
+{
+id:10,type:"regularization",label:"ElasticNet Regularization",
+title:"Hospital Operating Cost Prediction",
+issue:"A hospital wants to forecast monthly operating cost from multiple related resource-usage variables. It needs a regularized model combining Ridge and Lasso behavior.",
+cols:["patients","staff_hours","medicine_k","electricity_kwh","bed_occupancy","lab_tests","cost_lakh"],
+rows:[[1800,9200,850,42000,68,5100,112],[2100,10100,940,46000,72,5900,126],[2400,11200,1080,51000,78,6800,143],[2700,12500,1210,57000,82,7600,161],[3000,13900,1380,64000,87,8600,184],[3300,15100,1490,69000,90,9400,201],[3600,16500,1640,76000,93,10300,224]],
+target:"cost_lakh",
+features:["patients","staff_hours","medicine_k","electricity_kwh","bed_occupancy","lab_tests"],
+newdata:{"patients":2850,"staff_hours":13200,"medicine_k":1300,"electricity_kwh":60000,"bed_occupancy":85,"lab_tests":8100},
+task:"Use ElasticNet with scaling, evaluate performance, inspect coefficients and estimate next month's operating cost.",
+hint:"ElasticNet(alpha=0.1, l1_ratio=0.5) combines L1 and L2 penalties. Tune alpha/l1_ratio later using GridSearchCV."
+}
+];
+
+function pyObj(obj){
+  return JSON.stringify(obj).replaceAll('true','True').replaceAll('false','False');
+}
+
+function buildCode(a){
+const data = a.rows.map(r => `    ${JSON.stringify(r)}`).join(",\n");
+const cols = JSON.stringify(a.cols);
+const features = JSON.stringify(a.features);
+const newdata = JSON.stringify(a.newdata);
+
+let modelSection = "";
+if(a.type === "multiple"){
+modelSection = `
+# 7. MODEL BUILDING - MULTIPLE LINEAR REGRESSION
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Coefficients
+print("Intercept:", model.intercept_)
+print("Coefficients:")
+print(pd.Series(model.coef_, index=X.columns))
+`;
+} else if(a.type === "polynomial"){
+modelSection = `
+# 7. MODEL BUILDING - POLYNOMIAL REGRESSION
+degree = 2
+poly = PolynomialFeatures(degree=degree, include_bias=False)
+
+X_train_poly = poly.fit_transform(X_train)
+X_test_poly = poly.transform(X_test)
+
+model = LinearRegression()
+model.fit(X_train_poly, y_train)
+
+print("Polynomial feature count:", X_train_poly.shape[1])
+`;
+} else {
+let algo = a.id===7 ? "Ridge(alpha=1.0)" : a.id===8 ? "Lasso(alpha=0.1, max_iter=10000)" : a.id===9 ? null : "ElasticNet(alpha=0.1, l1_ratio=0.5, max_iter=10000)";
+if(a.id===9){
+modelSection = `
+# 7. MODEL BUILDING - COMPARE LINEAR, RIDGE & LASSO
+models = {
+    "Linear": Pipeline([
+        ("scaler", StandardScaler()),
+        ("model", LinearRegression())
+    ]),
+    "Ridge": Pipeline([
+        ("scaler", StandardScaler()),
+        ("model", Ridge(alpha=1.0))
+    ]),
+    "Lasso": Pipeline([
+        ("scaler", StandardScaler()),
+        ("model", Lasso(alpha=0.1, max_iter=10000))
+    ])
+}
+
+results = {}
+trained_models = {}
+
+for name, m in models.items():
+    m.fit(X_train, y_train)
+    pred = m.predict(X_test)
+    mae = mean_absolute_error(y_test, pred)
+    rmse = np.sqrt(mean_squared_error(y_test, pred))
+    r2 = r2_score(y_test, pred)
+    results[name] = [mae, rmse, r2]
+    trained_models[name] = m
+
+result_df = pd.DataFrame(results, index=["MAE","RMSE","R2"]).T
+print(result_df)
+
+best_name = result_df["RMSE"].idxmin()
+model = trained_models[best_name]
+print("Selected model:", best_name)
+`;
+}else{
+modelSection = `
+# 7. MODEL BUILDING - REGULARIZED REGRESSION
+model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", ${algo})
+])
+
+model.fit(X_train, y_train)
+
+# Inspect coefficients after fitting
+coef = model.named_steps["model"].coef_
+print(pd.Series(coef, index=X.columns, name="Coefficient"))
+`;
+}
+}
+
+let evalPredict = a.type === "polynomial" ? `
+# 8. MODEL EVALUATION
+y_pred = model.predict(X_test_poly)
+
+mae = mean_absolute_error(y_test, y_pred)
+rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+r2 = r2_score(y_test, y_pred)
+
+print("MAE :", mae)
+print("RMSE:", rmse)
+print("R2  :", r2)
+
+# 9. ACTUAL VS PREDICTED
+comparison = pd.DataFrame({
+    "Actual": y_test.values,
+    "Predicted": y_pred
+})
+print(comparison)
+
+# 10. NEW DATA PREDICTION
+new_data = pd.DataFrame([${newdata}])
+new_poly = poly.transform(new_data)
+new_prediction = model.predict(new_poly)
+print("New prediction:", new_prediction[0])
+` : a.id===9 ? `
+# 8. FINAL MODEL EVALUATION
+final_pred = model.predict(X_test)
+print("Final MAE :", mean_absolute_error(y_test, final_pred))
+print("Final RMSE:", np.sqrt(mean_squared_error(y_test, final_pred)))
+print("Final R2  :", r2_score(y_test, final_pred))
+
+# 9. ACTUAL VS PREDICTED
+print(pd.DataFrame({
+    "Actual": y_test.values,
+    "Predicted": final_pred
+}))
+
+# 10. NEW DATA PREDICTION
+new_data = pd.DataFrame([${newdata}])
+new_prediction = model.predict(new_data)
+print("New prediction:", new_prediction[0])
+` : `
+# 8. MODEL EVALUATION
+y_pred = model.predict(X_test)
+
+mae = mean_absolute_error(y_test, y_pred)
+rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+r2 = r2_score(y_test, y_pred)
+
+print("MAE :", mae)
+print("RMSE:", rmse)
+print("R2  :", r2)
+
+# 9. ACTUAL VS PREDICTED
+comparison = pd.DataFrame({
+    "Actual": y_test.values,
+    "Predicted": y_pred
+})
+print(comparison)
+
+# 10. NEW DATA PREDICTION
+new_data = pd.DataFrame([${newdata}])
+new_prediction = model.predict(new_data)
+print("New prediction:", new_prediction[0])
+`;
+
+return `# =========================================================
+# Assignment ${a.id}: ${a.title}
+# Complete End-to-End Supervised ML Workflow
+# =========================================================
+
+# 1. IMPORT LIBRARIES
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression, Ridge, Lasso, ElasticNet
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# 2. SAMPLE DATASET
+data = [
+${data}
+]
+
+columns = ${cols}
+df = pd.DataFrame(data, columns=columns)
+
+print("\\nFirst 5 rows:")
+print(df.head())
+
+# 3. DATA UNDERSTANDING
+print("\\nShape:", df.shape)
+print("\\nColumns:", df.columns.tolist())
+print("\\nData Types:")
+print(df.dtypes)
+
+print("\\nInfo:")
+df.info()
+
+print("\\nStatistical Summary:")
+print(df.describe())
+
+# 4. DATA CLEANING
+print("\\nMissing Values:")
+print(df.isnull().sum())
+
+print("\\nDuplicate Rows:", df.duplicated().sum())
+
+# Remove duplicate rows
+df = df.drop_duplicates()
+
+# Fill numerical missing values with median if any
+numeric_cols = df.select_dtypes(include=np.number).columns
+for col in numeric_cols:
+    if df[col].isnull().sum() > 0:
+        df[col] = df[col].fillna(df[col].median())
+
+print("\\nMissing values after cleaning:")
+print(df.isnull().sum())
+
+# Optional: correlation understanding
+print("\\nCorrelation with target:")
+print(df.corr(numeric_only=True)["${a.target}"].sort_values(ascending=False))
+
+# 5. DEFINE FEATURES & TARGET
+X = df[${features}]
+y = df["${a.target}"]
+
+print("\\nX shape:", X.shape)
+print("y shape:", y.shape)
+
+# 6. TRAIN-TEST SPLIT
+# Note: Sample dataset is intentionally small for classroom practice.
+# For a real project, use hundreds/thousands of records.
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.30,
+    random_state=42
+)
+
+print("\\nTrain rows:", len(X_train))
+print("Test rows :", len(X_test))
+${modelSection}
+${evalPredict}
+# 11. OPTIONAL BUSINESS TEST
+# Change values below and test different business cases.
+print("\\nModel workflow completed successfully.")
+`;
+}
+
+function render(){
+  const root=document.getElementById("assignments");
+  root.innerHTML=items.map(a=>{
+    const th=a.cols.map(c=>`<th>${c}</th>`).join("");
+    const trs=a.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("");
+    const code=escapeHtml(buildCode(a));
+    return `
+    <article class="assignment" data-type="${a.type}">
+      <div class="assignment-head">
+        <div>
+          <h2>${a.id}. ${a.title}</h2>
+          <div class="note">Industry-style regression practice assignment</div>
+        </div>
+        <span class="badge">${a.label}</span>
+      </div>
+      <div class="content">
+        <div class="section">
+          <h3>1. Business Issue</h3>
+          <div class="issue">${a.issue}</div>
+        </div>
+
+        <div class="section">
+          <h3>2. Sample Dataset</h3>
+          <div class="table-wrap"><table><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table></div>
+          <div class="note">Small classroom dataset shown here. Students can later replace it with CSV data.</div>
+        </div>
+
+        <div class="section">
+          <h3>3. Student Task</h3>
+          <div class="task">${a.task}</div>
+        </div>
+
+        <div class="actions">
+          <button class="action-btn hint-btn" type="button" data-target="hint-${a.id}">💡 Show Hint</button>
+          <button class="action-btn code-btn" type="button" data-target="code-${a.id}">💻 Show Full Coding</button>
+        </div>
+
+        <div class="answer hint-box" id="hint-${a.id}">
+          <b>Hint:</b> ${a.hint}
+        </div>
+
+        <div class="answer code-box" id="code-${a.id}">
+          <button class="copy-btn" type="button" data-copy="pre-${a.id}">Copy Code</button>
+          <div style="clear:both"></div>
+          <pre id="pre-${a.id}">${code}</pre>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  document.querySelectorAll(".action-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const box=document.getElementById(btn.dataset.target);
+      const open=box.style.display==="block";
+      box.style.display=open?"none":"block";
+      if(btn.classList.contains("hint-btn")) btn.textContent=open?"💡 Show Hint":"🙈 Hide Hint";
+      else btn.textContent=open?"💻 Show Full Coding":"🙈 Hide Full Coding";
+    });
+  });
+
+  document.querySelectorAll(".copy-btn").forEach(btn=>{
+    btn.addEventListener("click",async()=>{
+      const text=document.getElementById(btn.dataset.copy).textContent;
+      try{
+        await navigator.clipboard.writeText(text);
+        const old=btn.textContent; btn.textContent="Copied ✓";
+        setTimeout(()=>btn.textContent=old,1200);
+      }catch(e){
+        btn.textContent="Select & Copy";
+      }
+    });
+  });
+}
+
+function escapeHtml(str){
+ return str.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+}
+
+render();
+
+document.querySelectorAll(".filter-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+   document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+   btn.classList.add("active");
+   const f=btn.dataset.filter;
+   document.querySelectorAll(".assignment").forEach(card=>{
+     card.classList.toggle("hidden-assignment", f!=="all" && card.dataset.type!==f);
+   });
+ });
+});
+</script>
+</body>
+</html>
